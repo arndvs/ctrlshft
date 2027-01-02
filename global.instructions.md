@@ -37,6 +37,8 @@ NEVER push or merge to a production branch (main/master) with an AI agent — th
 - Promotions to main happen ONLY through a human-reviewed pull request that a HUMAN merges. An agent MAY open a `dev → main` promotion PR, but must never `gh pr merge` it, `git push` to main, or `--force`/`--force-with-lease` main.
 - Work on `ai/*` feature branches → PR. An agent may merge feature → dev; a HUMAN merges dev → main.
 - Enforcement layers (do not attempt to bypass): a git-native `pre-push` hook blocks pushes to main on this repo (human break-glass only: `CTRL_ALLOW_MAIN_PUSH=1`); `test/branch-write-guard.sh` fails loud if that guard regresses; and the server-side ruleset in `.github/rulesets/main.json` is the unavoidable backstop.
+- When you need a human to merge a PR before you can go on, don't end your turn. Ask with the question tool (`ask_user`, `AskUserQuestion` or the host's equivalent): "Merge PR #<number> (<head> → <base>): <link>", with two choices, "Merged" and "Not yet". On "Merged", check on GitHub that it really is merged, then continue. On "Not yet", stop and wait.
+  - If there is no question tool, it fails, or nobody is there to answer (an unattended run), end your turn with this as the last line instead: `Waiting on you: merge PR #<number> <link>`.
 - If a corrective action seems to require writing to main (e.g. reverting a bad merge), STOP and ask the human — they perform it, or explicitly authorize the specific one-off.
 </branch-protection>
 
